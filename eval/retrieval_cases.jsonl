@@ -1,0 +1,28 @@
+{"q": "步长限幅是怎么定的", "type": "keyword", "relevant": ["硫酸加药控制逻辑#步长限幅"]}
+{"q": "均值限幅的区间是多少", "type": "keyword", "relevant": ["硫酸加药控制逻辑#均值限幅"]}
+{"q": "什么情况下增量会乘以 0.2", "type": "keyword", "relevant": ["硫酸加药控制逻辑#方向一致性修正"]}
+{"q": "吨水药耗怎么算", "type": "keyword", "relevant": ["硫酸加药控制逻辑#吨水药耗的计算"]}
+{"q": "fenton3_ph 可靠吗", "type": "field", "relevant": ["传感器与数据质量#pH 探头的位置与可信度 > fenton3_ph"]}
+{"q": "in1_ph 探头装在哪里", "type": "field", "relevant": ["传感器与数据质量#pH 探头的位置与可信度 > in1_ph"]}
+{"q": "ho_out_pv 能不能用", "type": "field", "relevant": ["传感器与数据质量#加药流量字段"]}
+{"q": "oh1_pv 和 oh2_pv 是什么", "type": "field", "relevant": ["传感器与数据质量#加药流量字段", "COD与目标pH联动#该产线 COD 工艺的特点"]}
+{"q": "加酸以后多久 pH 才有反应", "type": "paraphrase", "relevant": ["传感器与数据质量#时间滞后"]}
+{"q": "进水 COD 变化多久能在出水看到", "type": "paraphrase", "relevant": ["传感器与数据质量#时间滞后", "COD与目标pH联动#改进方向（开发笔记） > 考虑进出水滞后"]}
+{"q": "为什么 pH 已经比目标高了，控制器还在少加酸", "type": "paraphrase", "relevant": ["硫酸加药控制逻辑#常见疑问 > 为什么原始 pH 高于目标"]}
+{"q": "目标 pH 调了但是加药量一点没变，是不是模型坏了", "type": "paraphrase", "relevant": ["硫酸加药控制逻辑#常见疑问 > 为什么改了目标 pH", "异常排查手册#模型下发值看起来"]}
+{"q": "流量变化为什么会影响 pH 判断", "type": "paraphrase", "relevant": ["硫酸加药控制逻辑#去趋势", "传感器与数据质量#pH 探头的位置与可信度 > in1_ph"]}
+{"q": "酸加多了会有什么问题", "type": "paraphrase", "relevant": ["芬顿工艺原理#pH 为什么是关键控制量 > pH 偏低的后果", "异常排查手册#in1_ph 持续偏低"]}
+{"q": "pH 太高对芬顿反应有什么影响", "type": "paraphrase", "relevant": ["芬顿工艺原理#pH 为什么是关键控制量 > pH 偏高的后果"]}
+{"q": "芬顿反应的原理是什么", "type": "keyword", "relevant": ["芬顿工艺原理#基本反应"]}
+{"q": "双氧水加越多 COD 去除越好吗", "type": "paraphrase", "relevant": ["芬顿工艺原理#药剂配比 > 去除极限", "COD与目标pH联动#改进方向（开发笔记） > 单位双氧水 COD 去除量", "芬顿工艺原理#药剂配比 > 双氧水与亚铁的比例"]}
+{"q": "出水 COD 偏高怎么排查", "type": "keyword", "relevant": ["异常排查手册#出水 COD 升高"]}
+{"q": "COD 读数会不会被残留双氧水干扰", "type": "paraphrase", "relevant": ["芬顿工艺原理#测量上的干扰"]}
+{"q": "目标 pH 是按什么规则自动调整的", "type": "paraphrase", "relevant": ["COD与目标pH联动#现行规则"]}
+{"q": "COD 去除量 60 的时候目标 pH 设多少", "type": "keyword", "relevant": ["COD与目标pH联动#现行规则"]}
+{"q": "pH 一直在来回波动怎么办", "type": "paraphrase", "relevant": ["异常排查手册#pH 频繁振荡"]}
+{"q": "预测的时候遇到异常值为什么不能直接删掉", "type": "paraphrase", "relevant": ["传感器与数据质量#异常值处理原则 > 训练时删除"]}
+{"q": "什么情况下需要人去现场看", "type": "paraphrase", "relevant": ["异常排查手册#什么时候应该人工介入"]}
+{"q": "Agent 能直接改加药量吗", "type": "paraphrase", "relevant": ["硫酸加药控制逻辑#下发安全"]}
+{"q": "回放结果能代表改目标后的真实 pH 吗", "type": "paraphrase", "relevant": ["硫酸加药控制逻辑#常见疑问 > 回放能说明"]}
+{"q": "离线数据有哪些时间段", "type": "keyword", "relevant": ["传感器与数据质量#离线数据的覆盖范围"]}
+{"q": "仪表维保的时候还要调双氧水吗", "type": "paraphrase", "relevant": ["COD与目标pH联动#改进方向（开发笔记） > COD 数据清洗", "异常排查手册#出水 COD 升高"]}

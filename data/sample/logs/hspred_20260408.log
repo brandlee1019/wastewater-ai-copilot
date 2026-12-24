@@ -1,0 +1,4 @@
+2026-04-08 13:40:00.120 | [INFO] in1_ph=3.582 target=3.600 final_hs_per=0.3710 flow=412.50 L/h
+2026-04-08 13:50:00.105 | [INFO] in1_ph=3.574 target=3.600 final_hs_per=0.3695 flow=409.80 L/h
+2026-04-08 14:00:00.118 | [INFO] in1_ph=3.568 target=3.600 final_hs_per=0.3680 flow=406.20 L/h (step clamp active)
+2026-04-08 14:10:00.132 | [INFO] in1_ph=3.591 target=3.600 final_hs_per=0.3685 flow=407.10 L/h

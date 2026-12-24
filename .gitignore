@@ -1,0 +1,32 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+**/config.yaml
+
+# Local data, logs & databases (keep only synthetic sample & bundled demo model)
+*.csv
+!data/sample/*.csv
+*.log
+!data/sample/logs/*.log
+*.pkl
+!models/hs_dosage_model.pkl
+*.joblib
+*.sqlite3
+*.db
+**/mlruns/
+outputs/
+
+# Python & IDE
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+*.ipynb
+.idea/
+.vscode/
+.claude/
+.codex/

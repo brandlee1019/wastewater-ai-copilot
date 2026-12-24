@@ -1,0 +1,45 @@
+services:
+  copilot-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wastewater-ai-copilot:local
+    ports:
+      - "${COPILOT_PORT:-8765}:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      COPILOT_HOST: "0.0.0.0"
+      COPILOT_PORT: "8765"
+      COPILOT_ALLOWED_HOSTS: "${COPILOT_ALLOWED_HOSTS:-*}"
+      COPILOT_DATA_SOURCE: "${COPILOT_DATA_SOURCE:-csv}"
+      COPILOT_ALLOW_WRITE: "false"
+      COPILOT_MAX_CONCURRENT_TURNS: "${COPILOT_MAX_CONCURRENT_TURNS:-4}"
+      COPILOT_RATE_LIMIT_PER_MIN: "${COPILOT_RATE_LIMIT_PER_MIN:-30}"
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models:ro
+      - ./knowledge:/app/knowledge:ro
+      - ./outputs:/app/outputs
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_DB: copilot_checkpoints
+      POSTGRES_USER: copilot
+      POSTGRES_PASSWORD: "${COPILOT_PG_PASSWORD:-copilot_dev_only}"
+    ports:
+      - "5432:5432"
+    volumes:
+      - copilot_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U copilot -d copilot_checkpoints"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  copilot_pg_data:

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工业废水工艺助手</title><link rel="stylesheet" href="/assets/style.css?v=2">
+<script src="/assets/markdown-it.umd.min.js" defer></script>
+<script src="/assets/chat.js?v=2" defer></script></head>
+<body>
+<header><div><small>COPILOT / FENTON</small><h1>工业废水工艺助手</h1></div>
+<div class="status"><span>离线数据 · Dry-run</span><span id="status" role="status">正在连接</span></div></header>
+<main>
+<aside><h2>演示场景</h2>
+<button class="example" data-question="fenton3_ph 能用于控制吗？请查知识库并引用出处。"><strong>查阅工艺知识</strong><span>传感器可信度与引用</span></button>
+<button class="example" data-question="2026-04-08 15:00 目标 pH 为 3.7，为什么读数偏高时模型仍判断为减酸？"><strong>诊断模型决策</strong><span>历史预测与控制逻辑</span></button>
+<button class="example" data-question="按目标 pH 3.8、以 2026-04-08 14:00 的工况模拟下发硫酸加药，请发起审批。"><strong>模拟下发审批</strong><span>预览参数并批准或拒绝</span></button>
+<button id="reset" type="button">新建会话</button></aside>
+<section class="workspace" aria-label="对话">
+<div id="chat" role="log" aria-live="polite"><div class="welcome"><h2>查看历史工况与模型依据</h2><p>选择一个演示场景，或输入你的问题。</p></div></div>
+<form id="composer"><label for="question">工艺问题</label><div><textarea id="question" rows="2" maxlength="2000" placeholder="例如：为什么目标 pH 改了，模型输出却相同？" required></textarea><button id="send" disabled>发送</button></div></form>
+</section>
+</main></body></html>

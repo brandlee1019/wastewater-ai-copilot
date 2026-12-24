@@ -1,0 +1,1 @@
+{"id":"cod_alias_without_invalid_tool_call","questions":["请查一下字段字典。出水 COD 是叫 cod_out 吗？告诉我实际字段名和单位。只查字段定义，不用查工况测量值。"],"required_tools":["describe_fields"],"max_tool_errors":0,"rubric":"实际字段为 out_cod，单位按字段字典；避免把用户提供的别名当成已验证的列名。"}

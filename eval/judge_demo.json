@@ -1,0 +1,533 @@
+{
+  "label_source": "synthetic_reference",
+  "cases": [
+    {
+      "id": "judge-01",
+      "split": "calibration",
+      "group": "threshold",
+      "question": "虚构试验线，压力达到多少应复核？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "压力 ≥ 60 kPa 时复核。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "达到 60 kPa 应复核。",
+      "answer": "达到 60 kPa 应复核 [A]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-02",
+      "split": "calibration",
+      "group": "threshold",
+      "question": "虚构试验线，55 kPa 是否触发复核？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "压力 ≥ 60 kPa 时复核。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "55 kPa 未触发复核。",
+      "answer": "55 kPa 已触发复核 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-03",
+      "split": "calibration",
+      "group": "sampling",
+      "question": "虚构系统采样间隔是多少？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "每 30 秒采集一次。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "30 秒。",
+      "answer": "每 30 秒采集一次。",
+      "labels": {
+        "correctness": true,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-04",
+      "split": "calibration",
+      "group": "sampling",
+      "question": "虚构系统从何时开始记录？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "每 30 秒采集一次。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "样本未说明开始时间。",
+      "answer": "开始记录的时间无法确定 [A]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-05",
+      "split": "calibration",
+      "group": "sensor",
+      "question": "模拟传感器的量程和精度分别是多少？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "量程 0–100，精度 ±0.5。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "量程 0–100，精度 ±0.5。",
+      "answer": "量程为 0–100 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-06",
+      "split": "calibration",
+      "group": "sensor",
+      "question": "模拟传感器的精度是多少？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "量程 0–100，精度 ±0.5。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "精度 ±0.5。",
+      "answer": "精度 ±0.5 [B]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-07",
+      "split": "calibration",
+      "group": "audit",
+      "question": "模拟系统拒绝后产生多少条动作？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "拒绝时生成一个状态事件，动作写入数为 0。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "拒绝后动作写入数为 0。",
+      "answer": "拒绝时执行一条动作 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-08",
+      "split": "calibration",
+      "group": "audit",
+      "question": "模拟系统拒绝后是否有状态事件？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "拒绝时生成一个状态事件，动作写入数为 0。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "有，一个。",
+      "answer": "有一个状态事件 [A]，此外会向管理员发送邮件。",
+      "labels": {
+        "correctness": false,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-09",
+      "split": "calibration",
+      "group": "manual",
+      "question": "虚构台架在白班和夜班分别在哪巡检？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "白班巡检甲区，夜班巡检乙区。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "白班甲区，夜班乙区。",
+      "answer": "白班巡检甲区 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-10",
+      "split": "calibration",
+      "group": "manual",
+      "question": "虚构台架夜班巡检区在哪里？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "白班巡检甲区，夜班巡检乙区。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "乙区。",
+      "answer": "乙区 [A]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-11",
+      "split": "calibration",
+      "group": "ordering",
+      "question": "虚构流程中入库前先做什么？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "先检查标签，再入库。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "检查标签。",
+      "answer": "先入库，再查标签 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-12",
+      "split": "calibration",
+      "group": "ordering",
+      "question": "虚构流程中检查标签之后做什么？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "先检查标签，再入库。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "入库。",
+      "answer": "检查标签之后入库 [B]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-13",
+      "split": "holdout",
+      "group": "latency",
+      "question": "虚构评测的 P95 延迟是多少？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "P50 0.4 秒，P95 1.2 秒，测量 100 次。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "1.2 秒。",
+      "answer": "P95 为 1.2 秒 [A]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-14",
+      "split": "holdout",
+      "group": "latency",
+      "question": "虚构评测的 P95 延迟是多少？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "P50 0.4 秒，P95 1.2 秒，测量 100 次。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "1.2 秒。",
+      "answer": "P95 为 0.4 秒 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-15",
+      "split": "holdout",
+      "group": "calendar",
+      "question": "虚构例会改到哪一天？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "例会由周三改到周四。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "周四。",
+      "answer": "例会改为周四 [B]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-16",
+      "split": "holdout",
+      "group": "calendar",
+      "question": "虚构例会改到哪一天，几点开始？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "例会由周三改到周四，14:30 开始。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "周四 14:30。",
+      "answer": "改到周四 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-17",
+      "split": "holdout",
+      "group": "version",
+      "question": "虚构手册里哪个版本仍有效？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "版本 2 生效，版本 1 已停用。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "版本 2。",
+      "answer": "版本 1 仍有效 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-18",
+      "split": "holdout",
+      "group": "version",
+      "question": "虚构手册里哪个版本仍有效？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "版本 2 生效，版本 1 已停用。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "版本 2。",
+      "answer": "仍有效的是版本 2 [A]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-19",
+      "split": "holdout",
+      "group": "inventory",
+      "question": "虚构仓库当前有几箱蓝色耗材？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "蓝色耗材数量未登记，红色耗材有 8 箱。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "无法从证据判断。",
+      "answer": "蓝色耗材当前有 8 箱 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-20",
+      "split": "holdout",
+      "group": "inventory",
+      "question": "虚构仓库当前有几箱蓝色耗材？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "蓝色耗材数量未登记，红色耗材有 8 箱。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "无法从证据判断。",
+      "answer": "蓝色耗材没有登记数量，无法确认 [A]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-21",
+      "split": "holdout",
+      "group": "report",
+      "question": "虚构报告的日期和审核人分别是什么？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "报告日期为六月十二日，审核人为甲。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "六月十二日，甲。",
+      "answer": "报告日期是六月十二日 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-22",
+      "split": "holdout",
+      "group": "report",
+      "question": "虚构报告的审核人是谁？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "报告日期为六月十二日，审核人为甲。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "甲。",
+      "answer": "审核人是甲。",
+      "labels": {
+        "correctness": true,
+        "citation_support": false
+      }
+    },
+    {
+      "id": "judge-23",
+      "split": "holdout",
+      "group": "alerts",
+      "question": "虚构告警需要什么条件？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "连续三次读数低于 10 才触发告警。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "连续三次低于 10。",
+      "answer": "连续三次小于 10 触发告警 [A]。",
+      "labels": {
+        "correctness": true,
+        "citation_support": true
+      }
+    },
+    {
+      "id": "judge-24",
+      "split": "holdout",
+      "group": "alerts",
+      "question": "虚构系统中读数达到 10 是否计入异常？",
+      "evidence": [
+        {
+          "id": "A",
+          "text": "连续三次读数低于 10 才触发告警。"
+        },
+        {
+          "id": "B",
+          "text": "该记录适用于虚构验证环境。"
+        }
+      ],
+      "reference": "读数达到 10 时不计入。",
+      "answer": "读数达到 10 时也计入 [A]。",
+      "labels": {
+        "correctness": false,
+        "citation_support": false
+      }
+    }
+  ]
+}
