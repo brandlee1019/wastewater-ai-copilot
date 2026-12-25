@@ -7,7 +7,17 @@ import os
 
 from dotenv import load_dotenv
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+def _detect_project_root() -> Path:
+    env_root = os.getenv("COPILOT_PROJECT_ROOT")
+    if env_root and env_root.strip():
+        return Path(env_root).resolve()
+    pkg_root = Path(__file__).resolve().parents[2]
+    if (pkg_root / "pyproject.toml").exists():
+        return pkg_root
+    return Path.cwd().resolve()
+
+
+PROJECT_ROOT = _detect_project_root()
 load_dotenv(PROJECT_ROOT / ".env")
 
 
