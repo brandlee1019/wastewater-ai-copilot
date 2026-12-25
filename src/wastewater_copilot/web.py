@@ -41,8 +41,9 @@ def _allowed_hosts() -> list[str]:
 
 
 def _cors_origins() -> list[str]:
-    raw = os.getenv("COPILOT_CORS_ORIGINS", "")
-    return [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
+    raw = os.getenv("COPILOT_CORS_ORIGINS", "*")
+    origins = [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
+    return origins or ["*"]
 
 
 def _int_env(name: str, default: int) -> int:
