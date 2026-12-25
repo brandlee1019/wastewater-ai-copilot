@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     image: wastewater-ai-copilot:local
     ports:
-      - "${COPILOT_PORT:-8765}:8765"
+      - "${COPILOT_BIND_ADDR:-127.0.0.1}:${COPILOT_PORT:-8765}:8765"
     env_file:
       - path: .env
         required: false
@@ -13,6 +13,7 @@ services:
       COPILOT_HOST: "0.0.0.0"
       COPILOT_PORT: "8765"
       COPILOT_ALLOWED_HOSTS: "${COPILOT_ALLOWED_HOSTS:-*}"
+      COPILOT_CORS_ORIGINS: "${COPILOT_CORS_ORIGINS:-https://xinrun.win,https://www.xinrun.win}"
       COPILOT_DATA_SOURCE: "${COPILOT_DATA_SOURCE:-csv}"
       COPILOT_ALLOW_WRITE: "false"
       COPILOT_MAX_CONCURRENT_TURNS: "${COPILOT_MAX_CONCURRENT_TURNS:-4}"

@@ -12,6 +12,7 @@ import sys
 import uuid
 
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from langchain_core.messages import AIMessage, ToolMessage
@@ -39,6 +40,11 @@ def _allowed_hosts() -> list[str]:
     return hosts or ["127.0.0.1", "localhost"]
 
 
+def _cors_origins() -> list[str]:
+    raw = os.getenv("COPILOT_CORS_ORIGINS", "")
+    return [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
+
+
 def _int_env(name: str, default: int) -> int:
     raw = os.getenv(name)
     if raw is None or not raw.strip():
@@ -47,6 +53,14 @@ def _int_env(name: str, default: int) -> int:
 
 
 def _client_key(request: Request) -> str:
+    cf_ip = request.headers.get("cf-connecting-ip")
+    if cf_ip and cf_ip.strip():
+        return cf_ip.strip()
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        first = forwarded.split(",")[0].strip()
+        if first:
+            return first
     return request.client.host if request.client else "unknown"
 
 
@@ -120,6 +134,15 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
     application.add_middleware(TrustedHostMiddleware, allowed_hosts=_allowed_hosts())
+    cors_origins = _cors_origins()
+    if cors_origins:
+        application.add_middleware(
+            CORSMiddleware,
+            allow_origins=cors_origins,
+            allow_credentials=False,
+            allow_methods=["GET", "POST", "OPTIONS"],
+            allow_headers=["Content-Type", "Last-Event-ID"],
+        )
     application.mount("/assets", StaticFiles(directory=ASSETS), name="assets")
 
     @application.exception_handler(ServiceError)
